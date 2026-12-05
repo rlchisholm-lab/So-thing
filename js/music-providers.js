@@ -145,7 +145,7 @@
     frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.loading = "eager";
+    frame.loading = "lazy";
     frameWrap.replaceChildren(frame);
     external.href = link;
     external.hidden = false;
@@ -238,10 +238,9 @@
     external.textContent = "Open in service";
     frameWrap.appendChild(makePlaceholder());
 
-    if (savedLink) {
-      const embedUrl = parseLink(savedLink, selectedService);
-      if (embedUrl) setEmbed(frameWrap, external, embedUrl, savedLink, selectedService);
-    }
+    // Do not create a third-party embed while the lobby is loading or the Pocket
+    // is closed. This prevents saved YouTube/Spotify content from freezing the
+    // game before the player explicitly chooses to load it.
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
